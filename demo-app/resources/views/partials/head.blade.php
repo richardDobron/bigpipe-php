@@ -11,6 +11,9 @@
     })();
 </script>
 <title>{{ $title ?? 'BigPipe' }}</title>
+@if (request()->is('app', 'app/*'))
+    <meta name="robots" content="noindex">
+@endif
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
