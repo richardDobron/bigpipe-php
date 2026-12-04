@@ -2,6 +2,8 @@
     // The top bar stays during page transitions: app.js marks the link of the current page by data-match.
     $links = [
         ['Tutorials', url('/').'#tutorials', '^/(tutorial/|$)'],
+    ];
+    $recipes = [
         ['Blog', route('posts.index'), '^/app/posts'],
         ['Shop', route('products.index'), '^/app/(shop|cart)'],
         ['Dashboard', route('dashboard'), '^/app/dashboard'],
@@ -25,6 +27,17 @@
             <a href="{{ $href }}" @if ($match) data-match="{{ $match }}" @endif
                class="link {{ $match && preg_match('#'.$match.'#', $path) ? 'active' : '' }}">{{ $name }}</a>
         @endforeach
+        <div class="menu">
+            <a href="{{ url('/').'#shop' }}" data-match="^/app/(posts|shop|cart|dashboard|profile)"
+               class="link {{ preg_match('#^/app/(posts|shop|cart|dashboard|profile)#', $path) ? 'active' : '' }}">Recipes</a>
+            <button type="button" class="menu-toggle" aria-label="Demo app recipes" aria-haspopup="true"></button>
+            <div class="menu-panel">
+                @foreach ($recipes as [$name, $href, $match])
+                    <a href="{{ $href }}" data-match="{{ $match }}"
+                       class="link {{ preg_match('#'.$match.'#', $path) ? 'active' : '' }}">{{ $name }}</a>
+                @endforeach
+            </div>
+        </div>
         <div class="menu">
             <a href="{{ url('/docs') }}" data-match="^/docs" class="link {{ preg_match('#^/docs#', $path) ? 'active' : '' }}">Docs</a>
             <button type="button" class="menu-toggle" aria-label="Versions of the documentation" aria-haspopup="true"></button>

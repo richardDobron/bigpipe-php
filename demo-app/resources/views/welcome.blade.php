@@ -6,15 +6,15 @@
     <div class="hero-wrap">
         <section class="page hero" style="padding-top:88px;padding-bottom:88px">
             <div>
-                <a href="https://richarddobron.github.io/bigpipe-php/docs/pagelets" class="badge"><b>PHP 8 · Laravel 13</b> Pagelets render in parallel →</a>
+                <a href="https://richarddobron.github.io/bigpipe-php/docs/pagelets" class="badge"><b>PHP 8 · Laravel 13</b> Pagelets render in parallel <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
                 <h1 class="hero-title" style="margin-top:24px">Pages that arrive<br><span class="grad-text">in pieces.</span></h1>
                 <p class="lead" style="margin-top:22px">
                     BigPipe sends the page at once and every part of it as soon as it is ready. Update the DOM, open dialogs
                     and call JavaScript modules from PHP: an application that feels fast, without becoming a single-page app.
                 </p>
                 <div style="margin-top:32px;display:flex;gap:10px;flex-wrap:wrap">
-                    <a href="/app/dashboard" class="btn">See it stream <span class="arrow">→</span></a>
-                    <a href="https://richarddobron.github.io/bigpipe-php/docs/getting_started" class="btn ghost">Get started</a>
+                    <a href="/app/dashboard" class="btn">See it stream <span class="arrow"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+                    <a href="/docs/getting_started" class="btn ghost">Get started</a>
                 </div>
                 <div class="install" style="margin-top:20px">
                     <div><span>$</span>composer require richarddobron/bigpipe<em>PHP</em></div>
@@ -143,7 +143,7 @@
             ] as $i => [$name, $href, $text])
                 <a href="{{ $href }}" class="index-card">
                     <span class="num">{{ sprintf('%02d', $i + 1) }}</span>
-                    <span class="go">→</span>
+                    <span class="go"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
                     <h3>{{ $name }}</h3>
                     <p>{{ $text }}</p>
                 </a>
@@ -170,7 +170,7 @@
             ] as $i => [$name, $href, $text])
                 <a href="{{ $href }}" class="index-card">
                     <span class="num">{{ sprintf('%02d', $i + 1) }}</span>
-                    <span class="go">→</span>
+                    <span class="go"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
                     <h3>{{ $name }}</h3>
                     <p>{{ $text }}</p>
                 </a>

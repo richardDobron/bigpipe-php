@@ -1,0 +1,111 @@
+/* Cobalt: cool paper, one electric cobalt signal, graphite for code. The old token names stay as aliases so the views and scripts that read them keep working. */
+:root {
+    --bg: var(--color-paper);
+    --card: var(--color-key-face);
+    --ink: var(--color-ink);
+    --text: var(--color-ink-2);
+    --muted: var(--color-muted);
+    --faint: var(--color-muted);
+    --line: var(--color-rule);
+    --line-2: var(--color-rule-2);
+    --tint: var(--color-paper-3);
+    --surface-2: var(--color-paper-2);
+    --card-hover: var(--color-paper-2);
+    --dots: color-mix(in oklab, var(--color-ink) 10%, transparent);
+    --shimmer: color-mix(in oklab, var(--color-ink) 6%, transparent);
+    --btn: var(--color-accent);
+    --btn-text: var(--color-accent-ink);
+    --btn-hover: var(--color-accent-deep);
+    --on-accent: var(--color-accent-ink);
+    --tint-blue: var(--color-accent-wash);
+    --tint-green: color-mix(in oklab, var(--color-success) 12%, var(--color-paper));
+    --tint-red: color-mix(in oklab, var(--color-error) 10%, var(--color-paper));
+    --text-green: var(--color-success);
+    --text-red: var(--color-error);
+    --text-amber: oklch(46% 0.12 70);
+
+    --blue: var(--color-accent);
+    --violet: var(--color-accent-deep);
+    --magenta: var(--color-accent-2);
+    --green: var(--color-success);
+    --red: var(--color-error);
+    --amber: oklch(72% 0.14 75);
+    --grad: var(--color-accent);
+
+    --shadow-sm: var(--shadow-card);
+    --shadow: var(--shadow-card), 0 8px 20px -12px color-mix(in oklab, var(--color-ink) 22%, transparent);
+    --shadow-lg: var(--shadow-card), 0 24px 48px -24px color-mix(in oklab, var(--color-ink) 36%, transparent);
+    --scrim: color-mix(in oklab, var(--color-ink) 42%, transparent);
+    --focus-ring: color-mix(in oklab, var(--color-accent) 22%, transparent);
+
+    /* Code runs on graphite: one syntax hue, never a rainbow. */
+    --code: var(--color-graphite);
+    --code-deep: oklch(16% 0.022 262);
+    --code-edge: var(--color-graphite-2);
+    --code-ink: var(--color-graphite-ink);
+    --code-muted: var(--color-graphite-muted);
+    --syn-key: var(--color-accent-2);
+    --syn-fn: var(--color-accent-2);
+    --syn-str: oklch(86% 0.06 252);
+    --syn-punct: var(--color-graphite-muted);
+    --syn-class: var(--color-graphite-ink);
+    --syn-num: var(--color-graphite-ink);
+    --ok-on-dark: oklch(80% 0.14 165);
+    --warn-on-dark: oklch(82% 0.12 80);
+    --err-on-dark: oklch(76% 0.14 25);
+
+    --display: var(--font-display);
+    --sans: var(--font-body);
+    --mono: var(--font-outlier);
+}
+
+/* Dark: the same tokens, set on <html> by the switch in the top bar (or the system, on the first visit). */
+:root[data-theme='dark'] {
+    color-scheme: dark;
+
+    --color-paper: oklch(17% 0.022 262);
+    --color-paper-2: oklch(20.5% 0.024 262);
+    --color-paper-3: oklch(25% 0.026 262);
+    --color-ink: oklch(94% 0.01 250);
+    --color-ink-2: oklch(83% 0.014 254);
+    --color-muted: oklch(72% 0.02 256);
+    --color-rule: oklch(28% 0.026 262);
+    --color-rule-2: oklch(38% 0.03 262);
+    --color-graphite: oklch(12.5% 0.02 262);
+    --color-graphite-2: oklch(21% 0.026 262);
+    --color-accent: oklch(68% 0.16 258);
+    --color-accent-2: oklch(78% 0.12 254);
+    --color-accent-wash: oklch(26% 0.05 260);
+    --color-accent-ink: oklch(15% 0.03 262);
+    --color-accent-deep: oklch(74% 0.15 258);
+    --color-accent-edge: oklch(46% 0.15 260);
+    --color-focus: oklch(78% 0.12 254);
+    --color-key-face: oklch(23% 0.025 262);
+    --color-key-edge: oklch(11% 0.02 262);
+    --color-error: oklch(72% 0.17 25);
+    --color-success: oklch(76% 0.14 160);
+    --shadow-card: 0 1px 2px oklch(5% 0.02 262 / 0.4);
+    --shadow-key: 0 3px 0 0 var(--color-key-edge), 0 6px 8px -4px oklch(5% 0.02 262 / 0.5), inset 0 1px 0 oklch(100% 0 0 / 0.06);
+    --shadow-key-accent: 0 3px 0 0 var(--color-accent-edge), 0 6px 8px -4px oklch(5% 0.02 262 / 0.5), inset 0 1px 0 oklch(100% 0 0 / 0.22);
+    --shadow-key-press: inset 0 1px 2px oklch(5% 0.02 262 / 0.5);
+    --text-amber: oklch(82% 0.12 80);
+    --code-deep: oklch(9.5% 0.018 262);
+    --scrim: color-mix(in oklab, var(--color-paper) 70%, transparent);
+}
+
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-muted) var(--bg); }
+
+body.theme {
+    min-height: 100vh;
+    color: var(--text);
+    background: var(--bg);
+    font-family: var(--sans);
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+    caret-color: var(--color-accent);
+}
+
+.theme a { color: inherit; }
+
+.grad-text { color: var(--color-accent); }

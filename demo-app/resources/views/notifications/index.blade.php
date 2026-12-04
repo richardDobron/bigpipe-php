@@ -5,9 +5,9 @@
 
     <div class="flex gap-3 mb-4">
         <a href="{{ route('notifications.index') }}" ajaxify="{{ route('notifications.simulate') }}" rel="async-post"
-           class="px-3 py-2 rounded bg-blue-600 text-white text-sm">Simulate an event</a>
+           class="btn sm">Simulate an event</a>
         <a href="{{ route('notifications.index') }}" ajaxify="{{ route('notifications.read') }}" rel="async-post"
-           class="px-3 py-2 rounded border border-gray-300 text-sm">Mark all as read</a>
+           class="btn sm ghost">Mark all as read</a>
     </div>
 
     <ul id="notifications" class="space-y-2">@include('notifications._items', ['items' => $items])</ul>

@@ -1,0 +1,87 @@
+/* Toasts (resources/js/Toastr.js) */
+.toasts {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1100;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    width: min(380px, calc(100% - 32px));
+    pointer-events: none;
+}
+.toast {
+    --c: var(--green);
+    position: relative;
+    display: grid;
+    grid-template-columns: 28px 1fr 24px;
+    gap: var(--space-sm);
+    align-items: start;
+    overflow: hidden;
+    padding: var(--space-md) var(--space-sm) var(--space-md) var(--space-md);
+    color: var(--ink);
+    background: var(--card);
+    border: 1px solid var(--line-2);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow);
+    pointer-events: auto;
+    animation: toast-in var(--dur-short) var(--ease-out) both;
+}
+.toast-error { --c: var(--red); }
+.toast-info { --c: var(--blue); }
+.toast.is-leaving { animation: toast-out var(--dur-short) var(--ease-in) both; }
+.toast-icon {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    color: var(--c);
+    background: color-mix(in oklab, var(--c) 14%, var(--card));
+    border-radius: var(--radius-input);
+}
+.toast-icon svg { width: 16px; height: 16px; }
+.toast-body { min-width: 0; padding-top: 0; }
+.toast-body strong { display: block; font-size: 14px; font-weight: 600; color: var(--ink); }
+.toast-body p { margin-top: var(--space-3xs); font-size: 14px; line-height: 1.45; color: var(--muted); overflow-wrap: anywhere; }
+.toast-close {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    border-radius: var(--radius-input);
+    cursor: pointer;
+}
+.toast-close:hover { color: var(--ink); background: var(--tint); }
+.toast-close svg { width: 14px; height: 14px; }
+.toast-time {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--c);
+    transform-origin: left;
+    animation: toast-time linear both;
+    animation-play-state: paused;
+}
+@keyframes toast-in {
+    from { opacity: 0; transform: translateY(12px); }
+}
+@keyframes toast-out {
+    to { opacity: 0; transform: translateX(16px); }
+}
+@keyframes toast-time {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+}
+@media (max-width: 640px) {
+    .toasts { right: 16px; bottom: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .toast,
+    .toast.is-leaving { animation: none; }
+}

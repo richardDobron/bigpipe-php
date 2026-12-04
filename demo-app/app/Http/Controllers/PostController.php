@@ -64,8 +64,8 @@ class PostController extends Controller
             ->setFooter(
                 '<form action="'.route('posts.destroy', $post).'" method="POST" rel="async" class="flex gap-2 justify-end">'
                 .csrf_field().method_field('DELETE')
-                .'<button type="button" data-dismiss="modal" class="px-3 py-2 rounded border border-gray-300">Cancel</button>'
-                .'<button type="submit" class="px-3 py-2 rounded bg-red-600 text-white">Delete</button>'
+                .'<button type="button" data-dismiss="modal" class="btn ghost">Cancel</button>'
+                .'<button type="submit" class="btn danger">Delete</button>'
                 .'</form>'
             )
             ->setBackdrop('static')

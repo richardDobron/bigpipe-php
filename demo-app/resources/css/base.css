@@ -1,0 +1,125 @@
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-muted) var(--bg); scrollbar-gutter: stable; scroll-behavior: smooth; }
+
+body.theme {
+    min-height: 100vh;
+    color: var(--text);
+    background: var(--bg);
+    font-family: var(--sans);
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+    caret-color: var(--color-accent);
+}
+
+.theme a { color: inherit; }
+
+.grad-text { color: var(--color-accent); }
+
+/* Headings */
+.display,
+.theme h1,
+.theme h2,
+.theme h3 { font-family: var(--display); font-weight: 600; letter-spacing: var(--tracking-display); color: var(--ink); text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+
+/* Page chrome */
+.page { max-width: 1168px; margin: 0 auto; padding: var(--space-2xl) var(--space-lg) var(--space-3xl); }
+.eyebrow { display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md); }
+.eyebrow .label { color: var(--blue); text-decoration: none; }
+.eyebrow .bar { display: none; }
+.hero-title { font-family: var(--display); font-weight: 600; letter-spacing: var(--tracking-display); line-height: 1.02; text-wrap: balance; overflow-wrap: break-word; min-width: 0; color: var(--ink); font-size: clamp(40px, 6vw, 68px); }
+.lead { max-width: 600px; color: var(--muted); font-size: 17px; line-height: 1.6; }
+.page-head { margin-bottom: 36px; }
+section[id] { scroll-margin-top: 76px; }
+.section-title { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.1; letter-spacing: var(--tracking-display); max-width: 720px; text-wrap: balance; }
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    padding: 28px max(var(--space-lg), calc((100% - 1120px) / 2));
+    border-top: 1px solid var(--line);
+}
+.footer a { text-decoration: none; }
+.footer a:hover { color: var(--ink); }
+
+/* Motion: content rises in when a page or a part of it arrives */
+@keyframes rise {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+}
+@keyframes pop {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: none; }
+}
+#content > * { animation: rise var(--dur-long) var(--ease-out) both; }
+
+/* The progress of a page transition */
+#progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 60;
+    width: 100%;
+    height: 2px;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+}
+.js #progress { opacity: 0; }
+.js #progress.on { opacity: 1; }
+
+/* Focus and selection */
+body.theme :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+body.theme ::selection { background: var(--focus-ring); }
+body.theme .async-saving { opacity: 0.55; cursor: progress; }
+
+/* The "Saving..." of a form: Primer adds .loading while the request runs */
+.form-loader { opacity: 0; transition: opacity var(--dur-short) var(--ease-out); }
+.form-loader.loading { opacity: 1; }
+
+/* A control that cannot be used says so. */
+body.theme :disabled,
+body.theme [aria-disabled='true'] { opacity: 0.5; cursor: not-allowed; box-shadow: none; transform: none; }
+
+/* Scrolling: bars are always drawn where content overflows, in the theme's own colours, with room reserved so nothing jumps. */
+* { scrollbar-width: thin; scrollbar-color: var(--line-2) var(--surface-2); }
+.code-window, .inspector, .console { scrollbar-color: var(--code-muted) var(--code); }
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: var(--surface-2); border-left: 1px solid var(--line); }
+::-webkit-scrollbar-thumb { background: var(--line-2); border: 3px solid var(--surface-2); border-radius: var(--radius-input); }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+::-webkit-scrollbar-corner { background: var(--surface-2); }
+.code-window ::-webkit-scrollbar-track, .inspector ::-webkit-scrollbar-track, .console::-webkit-scrollbar-track { background: var(--code); border-color: var(--code-edge); }
+.code-window ::-webkit-scrollbar-thumb, .inspector ::-webkit-scrollbar-thumb, .console::-webkit-scrollbar-thumb { background: var(--code-muted); border-color: var(--code); }
+pre, .install, .doc-prose table, .console, #inspector-log, .order-log, .docs-nav, .docs-toc, .modal-dialog-scrollable .modal-body { overflow: auto; overscroll-behavior: contain; }
+pre[class*=language-], .install { overflow-x: scroll; }
+.modal-open { overscroll-behavior: contain; }
+
+/* Skip link: first stop for the keyboard, visible only when focused. */
+.skip-link { position: fixed; top: var(--space-xs); left: var(--space-xs); z-index: 100; padding: var(--space-xs) var(--space-md); color: var(--btn-text); background: var(--btn); border-radius: var(--radius-input); text-decoration: none; transform: translateY(-200%); }
+.skip-link:focus-visible { transform: none; }
+
+/* Page loads cross-fade; the top bar stays put and the content settles. */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    .topbar { view-transition-name: topbar; }
+    #content { view-transition-name: content; }
+    ::view-transition-old(content) { animation: vt-out var(--dur-short) var(--ease-in) both; }
+    ::view-transition-new(content) { animation: vt-in var(--dur-long) var(--ease-out) both; }
+}
+@keyframes vt-out { to { opacity: 0; transform: translateY(-8px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(8px); } }
+
+/* Blocks that appear on scroll (resources/js/app.js adds .appear, so without script, or with reduced motion, everything stays visible). */
+@media (prefers-reduced-motion: no-preference) {
+    .js .appear { opacity: 0; transform: translateY(60px); transition: opacity 0.7s var(--ease-out) var(--d, 0s), transform 0.7s var(--ease-out) var(--d, 0s); will-change: transform; }
+    .js .appear.in { opacity: 1; transform: none; }
+}
+
+/* Every animation has a way out. */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    #progress { transition: none; }
+}

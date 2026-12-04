@@ -1,0 +1,90 @@
+/* The documentation: a sidebar, the page, and the headings of the page */
+.docs { display: grid; gap: var(--space-xl); max-width: 1280px; margin: 0 auto; padding: var(--space-xl) var(--space-lg) var(--space-3xl); grid-template-columns: 1fr; }
+@media (min-width: 900px) { .docs { grid-template-columns: 220px minmax(0, 1fr); } }
+@media (min-width: 1200px) { .docs { grid-template-columns: 220px minmax(0, 1fr) 200px; } }
+
+.docs-nav { font-size: 14px; margin-left: calc(-1 * var(--space-sm)); }
+@media (min-width: 900px) { .docs-nav, .docs-toc { position: sticky; top: 76px; align-self: start; max-height: calc(100vh - 100px); overflow: auto; } }
+.docs-group { margin-bottom: var(--space-lg); }
+.docs-group .label { margin-bottom: var(--space-xs); padding-left: var(--space-sm); }
+.docs-nav a, .docs-toc a { display: block; padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-input); color: var(--muted); text-decoration: none; }
+.docs-nav a:hover, .docs-toc a:hover { color: var(--ink); background: var(--tint); }
+.docs-nav a.active { color: var(--ink); background: var(--tint); font-weight: 500; }
+.docs-versions { display: flex; gap: var(--space-2xs); margin-bottom: var(--space-lg); }
+.docs-versions a { display: inline-block; padding: var(--space-2xs) var(--space-sm); border: 1px solid var(--line); font-size: 13px; }
+.docs-versions a.active { border-color: var(--line-2); }
+.docs-outdated { margin-bottom: var(--space-lg); padding: var(--space-sm) var(--space-md); border: 1px solid var(--line-2); border-radius: var(--radius-input); background: var(--tint); color: var(--text); font-size: 14px; }
+.docs-outdated a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
+.docs-toc { font-size: 13px; margin-left: calc(-1 * var(--space-sm)); }
+.docs-toc .label { margin-bottom: var(--space-xs); padding-left: var(--space-sm); }
+.docs-toc a.l3 { padding-left: var(--space-lg); }
+
+.docs-title { font-family: var(--display); font-size: clamp(30px, 4vw, 44px); font-weight: 600; letter-spacing: var(--tracking-display); text-wrap: balance; color: var(--ink); margin-bottom: var(--space-lg); }
+.docs-body { min-width: 0; }
+
+.doc-prose { color: var(--text); line-height: 1.7; font-size: 16px; }
+.doc-prose > * + * { margin-top: var(--space-md); }
+.doc-prose h2 { font-family: var(--display); font-size: 26px; font-weight: 600; letter-spacing: var(--tracking-display); text-wrap: balance; color: var(--ink); margin-top: 48px; padding-top: var(--space-xs); scroll-margin-top: 80px; }
+.doc-prose h3 { font-family: var(--display); letter-spacing: var(--tracking-display); font-size: 20px; font-weight: 600; color: var(--ink); margin-top: 32px; scroll-margin-top: 80px; }
+.doc-prose h4 { font-weight: 600; color: var(--ink); margin-top: var(--space-lg); }
+.doc-prose a { color: var(--color-accent); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.doc-prose a:hover { text-decoration-color: var(--color-accent); }
+.doc-prose ul { list-style: disc; padding-left: var(--space-lg); }
+.doc-prose ol { list-style: decimal; padding-left: var(--space-lg); }
+.doc-prose li + li { margin-top: var(--space-xs); }
+.doc-prose li > ul, .doc-prose li > ol { margin-top: var(--space-xs); }
+.doc-prose :not(pre) > code { font-family: var(--mono); font-size: 0.88em; padding: var(--space-3xs) var(--space-xs); background: var(--tint); border: 1px solid var(--line); border-radius: var(--radius-input); color: var(--ink); }
+.doc-prose kbd { font-family: var(--mono); font-size: 0.85em; padding: 0 var(--space-xs); border: 1px solid var(--line-2); border-bottom-width: 3px; border-radius: var(--radius-input); background: var(--card); }
+.doc-prose blockquote { padding: var(--space-sm) var(--space-md); border: 1px solid var(--line); border-radius: var(--radius-input); background: var(--tint); color: var(--muted); }
+.doc-prose hr { border: 0; border-top: 1px solid var(--line); margin: var(--space-xl) 0; }
+.doc-prose table { width: 100%; border-collapse: collapse; font-size: 14px; display: block; overflow-x: auto; }
+.doc-prose th, .doc-prose td { text-align: left; padding: var(--space-xs) var(--space-sm); border-bottom: 1px solid var(--line); vertical-align: top; }
+.doc-prose th { font-weight: 600; color: var(--ink); background: var(--tint); }
+.doc-prose img { max-width: 100%; }
+.doc-code { margin-top: var(--space-md); box-shadow: none; }
+.doc-code pre { margin: 0; overflow: auto; font-size: 13px; line-height: 1.6; }
+
+.docs-edit { margin-top: 48px; font-size: 14px; }
+.docs-edit a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.docs-pager { display: grid; gap: var(--space-sm); grid-template-columns: 1fr 1fr; margin-top: 32px; padding-top: var(--space-lg); border-top: 1px solid var(--line); }
+.docs-pager a { display: block; padding: var(--space-md); border: 1px solid var(--line); border-radius: var(--radius-card); color: var(--ink); text-decoration: none; background: var(--card); }
+.docs-pager a:hover { border-color: var(--line-2); box-shadow: var(--shadow-sm); }
+.docs-pager .next { grid-column: 2; text-align: right; }
+.docs-pager .label { display: block; margin-bottom: var(--space-2xs); }
+
+/* The code of the documentation: padding for the text, and room for the line numbers */
+.docs .doc-prose .doc-code pre[class*=language-] { padding: var(--space-md) var(--space-lg) 20px; background: transparent; }
+.docs .doc-prose .doc-code pre[class*=language-].line-numbers { padding-left: 3.8em; }
+.docs .doc-prose .doc-code pre[class*=language-] > code { display: block; padding: 0; }
+
+.demo-note { margin: 0 0 var(--space-lg); padding: var(--space-sm) var(--space-md); border: 1px solid var(--line); border-radius: var(--radius-input); background: var(--surface-2); color: var(--muted); font-size: 13px; }
+
+/* The documentation on small screens: a menu that opens above the page, and no table of contents */
+.docs-menu-toggle { position: absolute; opacity: 0; pointer-events: none; }
+.docs-menu-button { display: none; }
+@media (max-width: 899.98px) {
+    .docs { gap: var(--space-md); padding: var(--space-md) var(--space-md) var(--space-2xl); }
+    .docs-menu-button { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--card); color: var(--muted); font-size: 14px; cursor: pointer; }
+    .docs-menu-button b { color: var(--ink); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .docs-menu-button::after { content: ""; flex: none; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); order: 3; margin: calc(-1 * var(--space-2xs)) var(--space-3xs) 0 0; }
+    .docs-menu-toggle:checked + .docs-menu-button::after { transform: rotate(-135deg); margin-top: var(--space-2xs); }
+    .docs-menu-toggle:focus-visible + .docs-menu-button { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+    .docs-nav { display: none; margin-left: 0; padding: var(--space-sm) var(--space-xs) var(--space-2xs); border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--card); }
+    .docs-menu-toggle:checked ~ .docs-nav { display: block; }
+    .docs-toc { display: none; }
+    .docs-title { margin-bottom: var(--space-md); }
+    .doc-prose { font-size: 15px; }
+    .doc-prose h2 { font-size: 22px; margin-top: 36px; }
+    .docs-pager { grid-template-columns: 1fr; }
+    .docs-pager .next { grid-column: 1; }
+    .docs .doc-prose .doc-code pre[class*=language-] { padding-left: var(--space-md); padding-right: var(--space-md); }
+    .docs .doc-prose .doc-code pre[class*=language-].line-numbers { padding-left: 3.6em; }
+}
+@media (max-width: 640px) {
+    .topbar { flex-wrap: wrap; height: auto; padding-block: var(--space-xs); row-gap: var(--space-2xs); }
+    .topbar .brand { margin-right: auto; }
+    .topbar .links { order: 3; flex: 0 0 100%; flex-wrap: wrap; margin: 0 calc(-1 * var(--space-xs)); }
+}
+
+.docs-nav a + a, .docs-toc a + a { margin-top: var(--space-2xs); }
+@media (max-width: 640px) { .topbar .links { gap: var(--space-2xs); } }

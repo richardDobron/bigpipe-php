@@ -33,7 +33,7 @@ CODE
 )
 
 @section('bullet-description')
-    <ul role="list" class="text-base text-gray-300">
+    <ul role="list" class="text-base text-muted">
         <li class="relative flex flex-col">
             <div class="mt-8 text-left">
                 <h3 class="pointer-events-none mt-2 block truncate font-bold">transportHtml</h3>

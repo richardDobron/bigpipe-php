@@ -1,0 +1,202 @@
+/* Buttons: keycaps. The primary is a solid cobalt key, the ghost a paper key, the danger a red one. */
+body.theme .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    height: 40px;
+    padding: 0 var(--space-md);
+    font-family: var(--display);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--btn-text);
+    background: var(--btn);
+    border: 1px solid var(--color-accent-edge);
+    border-radius: var(--radius-input);
+    box-shadow: var(--shadow-key-accent);
+    cursor: pointer;
+    transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background var(--dur-micro) var(--ease-out);
+}
+body.theme .btn:hover { background: var(--btn-hover); transform: translateY(-1px); }
+body.theme .btn:active { transform: translateY(3px); box-shadow: var(--shadow-key-press); }
+body.theme .btn.ghost { color: var(--ink); background: var(--card); border-color: var(--line-2); box-shadow: var(--shadow-key); }
+body.theme .btn.ghost:hover { background: var(--card); }
+body.theme .btn.ghost:active { box-shadow: var(--shadow-key-press); }
+.btn .arrow { display: inline-grid; transition: transform var(--dur-micro) var(--ease-out); }
+.btn:hover .arrow { transform: translateX(2px); }
+
+/* Index cards: a ruled grid. */
+.index-grid { display: grid; }
+@media (min-width: 640px) { .index-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) { .index-grid { grid-template-columns: repeat(3, 1fr); } }
+.index-card {
+    position: relative;
+    display: block;
+    padding: var(--space-lg);
+    background: var(--card);
+    color: var(--text);
+    text-decoration: none;
+    transition: background var(--dur-micro) var(--ease-out);
+}
+.index-card:hover { background: var(--card-hover); }
+.index-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 2px;
+    background: var(--color-accent);
+    opacity: 0;
+    transition: opacity var(--dur-short) var(--ease-out);
+}
+.index-card:hover::before { opacity: 1; }
+.index-card .num { font-family: var(--display); font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--muted); }
+.index-card h3 { margin-top: var(--space-md); font-size: 17px; letter-spacing: -0.015em; }
+.index-card p { margin-top: var(--space-xs); font-size: 14px; line-height: 1.55; color: var(--muted); }
+.index-card .go {
+    position: absolute;
+    top: 20px;
+    right: 22px;
+    display: grid;
+    color: var(--muted);
+    transition: color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.index-card:hover .go { color: var(--ink); transform: translate(2px, -2px); }
+
+/* Ruled grids (home cards, the feature list, the shop): one frame, and each cell overlaps its neighbour by a pixel, so the
+   line between cells is a single hairline at any zoom. Empty cells at the end show the line colour. */
+.index-grid,
+.feature-list,
+.ruled { display: grid; gap: 0; overflow: hidden; background: var(--line-2); border: 1px solid var(--line-2); border-radius: var(--radius-card); }
+.index-card,
+.feature,
+.ruled > .card { margin: -1px 0 0 -1px; border: 0; border-top: 1px solid var(--line-2); border-left: 1px solid var(--line-2); border-radius: 0; box-shadow: none; }
+.ruled > .card:hover { background: var(--card-hover); box-shadow: none; }
+
+/* The semantic parts the views use (a card, muted text, links, status colours), drawn from the theme tokens. */
+.card { color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); box-shadow: var(--shadow-sm); }
+li.card { transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out); }
+li.card:hover { border-color: var(--line-2); box-shadow: var(--shadow); }
+.text-muted { color: var(--muted); }
+.text-ink { color: var(--ink); }
+.text-danger { color: var(--red); }
+.text-success { color: var(--green); }
+.bg-tint { background: var(--tint); }
+.bg-card { background: var(--card); }
+.border-line { border-color: var(--line); }
+.badge-success { background: var(--tint-green); }
+.badge-danger { background: var(--tint-red); }
+body.theme .text-link { color: var(--color-accent); text-decoration: none; }
+body.theme .text-link-danger { color: var(--red); text-decoration: none; }
+body.theme .text-link:hover { text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.2em; }
+body.theme .text-link-danger:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+body.theme .error { color: var(--red); font-size: 13px; min-height: 1.25rem; }
+
+body.theme input:not([type='checkbox']):not([type='radio']):not([type='file']),
+body.theme textarea,
+body.theme select {
+    background: var(--card);
+    color: var(--ink);
+    border: 1px solid var(--line-2);
+    border-radius: var(--radius-input);
+    box-shadow: var(--shadow-sm);
+}
+body.theme input::placeholder,
+body.theme textarea::placeholder { color: var(--faint); }
+body.theme input:focus,
+body.theme textarea:focus,
+body.theme select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px var(--focus-ring); }
+body.theme input[type='file'] { max-width: 100%; font-size: 14px; color: var(--muted); }
+body.theme input[type='file']::file-selector-button {
+    margin-right: var(--space-sm);
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid var(--line-2);
+    border-radius: var(--radius-input);
+    background: var(--card);
+    color: var(--ink);
+    font: 500 13px var(--sans);
+    cursor: pointer;
+}
+
+/* Code: a dark window */
+.code-window {
+    overflow: hidden;
+    background: var(--code);
+    border: 1px solid var(--code-edge);
+    border-radius: var(--radius-card);
+}
+.code-window .chrome { display: flex; align-items: center; gap: var(--space-xs); padding: var(--space-sm) var(--space-md); background: var(--code-edge); }
+.code-window .chrome i { display: none; }
+.code-window .chrome span { font-family: var(--mono); font-size: 12px; color: var(--code-muted); }
+body.theme pre[class*=language-],
+body.theme :not(pre) > code[class*=language-] { background: transparent; box-shadow: none; border-radius: 0; padding: 0; }
+body.theme code[class*=language-],
+body.theme pre { font-family: var(--mono); }
+body.theme :not(pre) > code:not([class]) {
+    padding: 0 var(--space-xs);
+    font-family: var(--mono);
+    font-size: 0.86em;
+    color: var(--ink);
+    background: var(--tint);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-input);
+}
+
+/* Panels: the small title of a card */
+body.theme .card-title {
+    margin-bottom: var(--space-md);
+    font-family: var(--display);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+}
+body.theme .prose { color: var(--muted); line-height: 1.75; max-width: 680px; }
+body.theme progress { width: 100%; height: 6px; accent-color: var(--color-accent); }
+
+/* The ghost of a pagelet on its way (components/ghost.blade.php): shown while its placeholder is empty */
+.ghost { display: none; }
+[id^='pagelet_']:empty + .ghost,
+.ghost.is-shown { display: block; }
+.ghost .bone {
+    display: block;
+    border-radius: 5px;
+    background: linear-gradient(90deg, var(--tint) 0%, var(--line) 50%, var(--tint) 100%) 0 0 / 200% 100%;
+    animation: bone 1.4s ease-in-out infinite;
+}
+.ghost-bars { display: flex; align-items: flex-end; gap: var(--space-2xs); height: 96px; margin-top: var(--space-sm); }
+.ghost-bars .bone { flex: 1; border-radius: 4px 4px 2px 2px; }
+.ghost-row { display: grid; gap: var(--space-xs); padding: var(--space-2xs) 0; }
+.ghost-row + .ghost-row { margin-top: var(--space-xs); }
+.ghost-stats { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); text-align: center; }
+.ghost-stats > div { display: grid; justify-items: center; gap: var(--space-xs); }
+@keyframes bone {
+    from { background-position: 100% 0; }
+    to { background-position: -100% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ghost .bone { animation: none; }
+}
+
+section.page + section.page { border-top: 1px solid var(--line); }
+
+/* Arrows are drawn icons, not text characters. */
+.icon { width: 16px; height: 16px; flex: none; }
+.badge .icon { width: 14px; height: 14px; margin-left: calc(-1 * var(--space-3xs)); }
+
+/* Surfaces are cut on two opposite corners where the browser can; everywhere else the plain radius above stays. */
+@supports (corner-shape: bevel) {
+    .index-grid,
+    .panel,
+    .example,
+    .demo,
+    .code-window,
+    .inspector,
+    .feature-list,
+    .ruled,
+    body.theme .modal-content {
+        border-radius: var(--cut-l) 4px var(--cut-l) 4px;
+        corner-shape: bevel round bevel round;
+    }
+}

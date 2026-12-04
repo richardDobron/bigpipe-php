@@ -15,7 +15,7 @@ class DialogController extends Controller
             ->setTitle('Dialog example')
             ->setBody('Content . . .')
             ->setFooter(<<<HTML
-<button type="button" data-dismiss="modal" class="w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:col-start-1 sm:text-sm">
+<button type="button" data-dismiss="modal" class="btn ghost w-full sm:mt-0 sm:col-start-1">
     Cancel
 </button>
 HTML)

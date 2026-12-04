@@ -7,7 +7,7 @@ use dobron\BigPipe\Pagelet;
 
 class ReportPagelet extends Pagelet
 {
-    protected mixed $fallback = '<p class="text-gray-500">The report is not available right now.</p>';
+    protected mixed $fallback = '<p class="text-muted">The report is not available right now.</p>';
 
     protected function content(): string
     {

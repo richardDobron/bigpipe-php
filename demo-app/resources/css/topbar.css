@@ -1,0 +1,134 @@
+/* Top bar */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    height: 60px;
+    padding: 0 max(var(--space-md), calc((100% - 1168px) / 2));
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+}
+.topbar .brand { display: flex; align-items: center; margin-right: 20px; text-decoration: none; }
+.topbar .links { display: flex; align-items: center; gap: var(--space-3xs); flex: 1; }
+.topbar .spacer { flex: 1; }
+.topbar a.link {
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-input);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color var(--dur-micro) var(--ease-out), background var(--dur-micro) var(--ease-out);
+}
+.topbar a.link:hover { color: var(--ink); background: var(--tint); }
+body.theme .topbar a.link.active { color: var(--ink); background: var(--tint); }
+.topbar .menu { position: relative; display: flex; align-items: center; border-radius: var(--radius-input); transition: background var(--dur-micro) var(--ease-out); }
+/* The link and its arrow are one control: hover, focus and the current page tint both. */
+.topbar .menu:hover,
+.topbar .menu:focus-within,
+.topbar .menu:has(> a.link.active) { background: var(--tint); }
+body.theme .topbar .menu > a.link,
+body.theme .topbar .menu > a.link:hover,
+body.theme .topbar .menu > a.link.active { background: none; }
+.topbar .menu-toggle {
+    width: 22px;
+    height: 30px;
+    margin-left: calc(-1 * var(--space-xs));
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+}
+.topbar .menu-toggle::after {
+    content: "";
+    display: block;
+    width: 6px;
+    height: 6px;
+    margin: calc(-1 * var(--space-2xs)) auto 0;
+    border-right: 1.6px solid currentColor;
+    border-bottom: 1.6px solid currentColor;
+    transform: rotate(45deg);
+}
+.topbar .menu-toggle:hover,
+.topbar .menu:hover .menu-toggle,
+.topbar .menu:focus-within .menu-toggle { color: var(--ink); }
+/* The dropdown hangs flush under its link; the strip above it keeps the pointer from leaving the menu on the way down. */
+.topbar .menu-panel {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 40;
+    min-width: 160px;
+    margin-top: var(--space-2xs);
+    padding: var(--space-2xs);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-input);
+    background: var(--card);
+    box-shadow: var(--shadow);
+}
+.topbar .menu-panel::before { content: ''; position: absolute; left: 0; right: 0; top: calc(-1 * var(--space-sm)); height: var(--space-sm); }
+.topbar .menu:hover .menu-panel, .topbar .menu:focus-within .menu-panel { display: grid; gap: var(--space-3xs); }
+/* app.js closes the menu after a click: a page transition keeps the page, and with it the hover and focus. */
+.topbar .menu[data-closed] .menu-panel { display: none; }
+body.theme .topbar .menu-panel a.link { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); padding: var(--space-xs) var(--space-sm); color: var(--text); }
+body.theme .topbar .menu-panel a.link:hover { background: var(--tint); color: var(--ink); }
+body.theme .topbar .menu-panel a.link.active { background: var(--tint-blue); color: var(--color-accent); font-weight: 500; }
+.topbar .menu-panel .tag { padding: 0 var(--space-xs); font-family: var(--display); font-size: 12px; font-weight: 500; color: var(--muted); background: var(--tint); border-radius: var(--radius-input); }
+.topbar .menu-panel a.link.active .tag { color: var(--color-accent); background: var(--card); }
+.topbar .end { display: flex; align-items: center; gap: var(--space-xs); }
+.topbar .end a.link { display: inline-flex; align-items: center; gap: var(--space-xs); }
+.pill {
+    display: inline-block;
+    min-width: 20px;
+    padding: 0 var(--space-xs);
+    border-radius: var(--radius-input);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    text-align: center;
+    color: var(--ink);
+    background: var(--card);
+    border: 1px solid var(--line-2);
+    font-variant-numeric: tabular-nums;
+}
+
+.label { font-family: var(--display); font-size: 13px; font-weight: 500; color: var(--muted); }
+.rule { border: 0; border-top: 1px solid var(--line); }
+
+/* Logo */
+.logo { display: inline-flex; align-items: center; gap: var(--space-xs); color: var(--ink); }
+.logo .display { font-size: 17px; font-weight: 600; letter-spacing: var(--tracking-display); }
+
+/* The switch between light and dark in the top bar */
+.theme-switch {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    color: var(--muted);
+    background: none;
+    border: 1px solid transparent;
+    border-radius: var(--radius-input);
+    cursor: pointer;
+    transition: color var(--dur-micro) var(--ease-out), background var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.theme-switch:hover { color: var(--ink); background: var(--tint); border-color: var(--line); }
+.theme-switch svg { width: 17px; height: 17px; }
+.theme-switch .moon,
+:root[data-theme='dark'] .theme-switch .sun { display: none; }
+:root[data-theme='dark'] .theme-switch .moon { display: block; }
+
+/* The colors change at once, without the transitions of every element. */
+:root.switching-theme *,
+:root.switching-theme *::before,
+:root.switching-theme *::after { transition: none !important; }
+
+@media (max-width: 640px) { .topbar .end a.link[href*='github.com'] { display: none; } }

@@ -1,0 +1,4 @@
+/* 404: one large figure, the headline, one sentence, two keys. */
+.notfound { display: grid; justify-items: start; gap: var(--space-md); min-height: 60vh; align-content: center; }
+.notfound-code { font-family: var(--display); font-size: clamp(96px, 22vw, 240px); font-weight: 600; line-height: 0.9; letter-spacing: var(--tracking-display); color: var(--ink); font-variant-numeric: tabular-nums; }
+.notfound-actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-md); }
