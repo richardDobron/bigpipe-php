@@ -2,26 +2,26 @@
 
 @section('canvas')
     <section>
-        <div class="page" style="padding-bottom:64px">
+        <div class="page page-tight">
             <div class="eyebrow">
                 <a href="/#tutorials" class="label">← Tutorials</a><span class="bar"></span>
             </div>
 
-            <div style="display:grid;gap:48px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));align-items:start">
+            <div class="tut-head">
                 <div>
-                    <h1 class="hero-title" style="font-size:clamp(32px,4.5vw,56px)">@yield('header')</h1>
-                    <div class="lead tut-intro" style="margin-top:20px">@yield('description')</div>
-                    <div class="tut-intro" style="margin-top:8px">@yield('bullet-description')</div>
+                    <h1 class="hero-title tut-title">@yield('header')</h1>
+                    <div class="lead tut-intro mt-5">@yield('description')</div>
+                    <div class="tut-intro mt-2">@yield('bullet-description')</div>
                 </div>
                 <div class="code-window">
                     <div class="chrome"><i></i><i></i><i></i><span>Controller.php</span></div>
-                    <pre class="line-numbers" style="margin:0;padding:6px 22px 22px 3.6em;overflow:auto;font-size:13px;line-height:1.6"><code class="language-php">@yield('code')</code></pre>
+                    <pre class="line-numbers"><code class="language-php">@yield('code')</code></pre>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="page playground" style="padding-top:0">
+    <section class="page playground">
         <div class="eyebrow"><span class="label">Try it</span></div>
         <div class="playground-grid">
             <div class="examples">@yield('examples')</div>

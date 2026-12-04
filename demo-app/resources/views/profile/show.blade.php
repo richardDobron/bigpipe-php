@@ -6,7 +6,7 @@
     <div class="flex flex-wrap items-start gap-6">
         <img id="avatar" src="{{ auth()->user()->avatarUrl() }}" width="96" height="96" alt="" class="rounded-full border border-line bg-card">
 
-        <form action="{{ route('avatar.update') }}" method="POST" rel="async" enctype="multipart/form-data" class="space-y-2 min-w-0 flex-1" style="min-width:min(100%,260px)">
+        <form action="{{ route('avatar.update') }}" method="POST" rel="async" enctype="multipart/form-data" class="space-y-2 min-w-[min(100%,260px)] flex-1">
             @csrf
             <input type="file" name="avatar" accept="image/*">
             <progress value="0" max="100"></progress>

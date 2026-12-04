@@ -39,7 +39,7 @@ CODE
                 <label for="draft">Draft</label>
                 <textarea id="draft" rows="5" placeholder="Write something, then open the editor…">BigPipe sends the page in parts.</textarea>
             </div>
-            <a href="{{ url()->current() }}" ajaxify="{{ route('bootloader.open') }}" rel="async-post" class="btn sm" style="margin-top:12px">Open the editor</a>
+            <a href="{{ url()->current() }}" ajaxify="{{ route('bootloader.open') }}" rel="async-post" class="btn sm mt-3">Open the editor</a>
             <p class="hint">Not in the bundle: <code>public/bootloaded/editor.js</code></p>
         </div>
     </x-example>

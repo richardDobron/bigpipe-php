@@ -72,6 +72,6 @@ CODE
             </div>
             <div class="hidden"></div>
         </div>
-        <p class="hint" style="justify-content:center">The same lines are in the console of the developer tools.</p>
+        <p class="hint justify-center">The same lines are in the console of the developer tools.</p>
     </x-example>
 @endsection

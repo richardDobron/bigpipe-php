@@ -73,7 +73,7 @@ CODE
     </x-example>
 
     <x-example title="Refresh a pagelet" caption="An AsyncResponse with refreshPagelet() renders the pagelet again on the server and replaces the one on the page.">
-        <div class="row" style="justify-content:center">
+        <div class="row justify-center">
             @foreach (['profile' => 'Profile', 'feed' => 'Feed', 'stats' => 'Statistics'] as $id => $label)
                 <a href="{{ url()->current() }}" ajaxify="{{ route('pagelets.refresh', $id) }}" rel="async-post" class="btn ghost sm">Refresh {{ $label }}</a>
             @endforeach

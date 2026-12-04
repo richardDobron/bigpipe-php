@@ -38,7 +38,7 @@ CODE
 @section('examples')
     <x-example class="wide" title="One event, independent widgets" caption="Place an order: the response informs ORDER/PLACED, and the badge and the log update on their own. Add a widget after some orders: it subscribes, and gets the last order at once.">
         <div class="events">
-            <div class="row" style="justify-content:space-between;align-items:center">
+            <div class="row justify-between items-center">
                 <a href="{{ url()->current() }}" ajaxify="{{ route('events.order') }}" rel="async-post" class="btn sm">Place an order</a>
                 <a href="{{ url()->current() }}" ajaxify="{{ route('events.widget') }}" rel="async-post" class="btn ghost sm">Add a widget</a>
             </div>

@@ -4,6 +4,23 @@ import AsyncRequest from 'bigpipe-util/dist/async/AsyncRequest';
 import { registerModules, setModuleLoader } from 'bigpipe-util/dist/ModuleRegistry';
 import Arbiter from 'bigpipe-util/dist/core/Arbiter';
 import Toastr from './Toastr';
+import Prism from 'prismjs';
+import 'prismjs/components/prism-markup';
+import 'prismjs/components/prism-css';
+import 'prismjs/components/prism-clike';
+import 'prismjs/components/prism-javascript';
+import 'prismjs/components/prism-markup-templating';
+import 'prismjs/components/prism-php';
+import 'prismjs/components/prism-bash';
+import 'prismjs/components/prism-json';
+import 'prismjs/components/prism-jsx';
+import 'prismjs/components/prism-typescript';
+import 'prismjs/components/prism-tsx';
+import 'prismjs/plugins/line-numbers/prism-line-numbers';
+
+Prism.languages.blade = Prism.languages.markup;
+Prism.languages.shell = Prism.languages.bash;
+window.Prism = Prism;
 
 Primer();
 

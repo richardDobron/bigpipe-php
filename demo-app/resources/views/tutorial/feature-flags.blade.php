@@ -46,7 +46,7 @@ CODE
 @section('examples')
     <x-example title="One module name, the variant the server chose" caption="Pick a variant: the server keeps it in your session. Say hello: the response chooses the module for tutorial/Greeting and calls it, and the status shows which one ran. Off: the call does nothing and ifRequired() runs its fallback.">
         <div class="surface">
-            <div class="row" style="justify-content:space-between;align-items:center">
+            <div class="row justify-between items-center">
                 @include('tutorial._flag-switch')
                 <a href="{{ url()->current() }}" ajaxify="{{ route('feature-flags.greet') }}" rel="async-post" class="btn sm">Say hello</a>
             </div>

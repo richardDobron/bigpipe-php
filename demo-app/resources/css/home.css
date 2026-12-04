@@ -187,3 +187,9 @@
     .demo .slots { grid-template-columns: 72px 1fr 1fr; }
     .wf-row { grid-template-columns: 76px 1fr 44px; gap: var(--space-xs); }
 }
+
+/* Section spacing the home page used to set inline. */
+.hero-section { padding-top: 88px; padding-bottom: 88px; }
+.page-follow { padding-top: var(--space-xl); }
+.label-accent { color: var(--color-accent-deep); }
+@media (max-width: 640px) { .hero-section { padding-top: var(--space-xl); padding-bottom: var(--space-xl); } }

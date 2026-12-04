@@ -4,19 +4,19 @@
 
 @section('canvas')
     <div class="hero-wrap">
-        <section class="page hero" style="padding-top:88px;padding-bottom:88px">
+        <section class="page hero hero-section">
             <div>
                 <a href="https://richarddobron.github.io/bigpipe-php/docs/pagelets" class="badge"><b>PHP 8 · Laravel 13</b> Pagelets render in parallel <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-                <h1 class="hero-title" style="margin-top:24px">Pages that arrive<br><span class="grad-text">in pieces.</span></h1>
-                <p class="lead" style="margin-top:22px">
+                <h1 class="hero-title mt-6">Pages that arrive<br><span class="grad-text">in pieces.</span></h1>
+                <p class="lead mt-5.5">
                     BigPipe sends the page at once and every part of it as soon as it is ready. Update the DOM, open dialogs
                     and call JavaScript modules from PHP: an application that feels fast, without becoming a single-page app.
                 </p>
-                <div style="margin-top:32px;display:flex;gap:10px;flex-wrap:wrap">
+                <div class="mt-8 flex flex-wrap gap-2.5">
                     <a href="/app/dashboard" class="btn">See it stream <span class="arrow"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
                     <a href="/docs/getting_started" class="btn ghost">Get started</a>
                 </div>
-                <div class="install" style="margin-top:20px">
+                <div class="install mt-5">
                     <div><span>$</span>composer require richarddobron/bigpipe<em>PHP</em></div>
                     <div><span>$</span>npm install bigpipe-util<em>browser</em></div>
                 </div>
@@ -49,7 +49,7 @@
     <section id="how" class="page">
         <div class="eyebrow"><span class="label">How it works</span></div>
         <h2 class="section-title">Stop waiting for the slowest query to show anything.</h2>
-        <p class="lead" style="margin-top:14px">
+        <p class="lead mt-3.5">
             The dashboard of this demo has three parts that call slow APIs. Rendered the usual way, the browser gets nothing until all of them are done.
             With BigPipe the layout is flushed first and the parts are rendered at the same time.
         </p>
@@ -69,7 +69,7 @@
                 </div>
             </div>
             <div class="panel featured">
-                <div class="head"><h3>With BigPipe</h3><span class="label" style="color:var(--violet)">streamed, in parallel</span></div>
+                <div class="head"><h3>With BigPipe</h3><span class="label label-accent">streamed, in parallel</span></div>
                 <div style="--max:2750">
                     <div class="wf-row" style="--c:var(--ink);--t:40"><span class="name">layout</span><span class="track"><span class="seg"></span></span><span class="ms">first</span></div>
                     <div class="wf-row" style="--c:var(--blue);--t:600"><span class="name">revenue</span><span class="track"><span class="seg"></span></span><span class="ms">600 ms</span></div>
@@ -86,7 +86,7 @@
         <div class="features">
             <div class="code-window">
                 <div class="chrome"><i></i><i></i><i></i><span>app/Pagelets/RevenuePagelet.php</span></div>
-<pre style="margin:0;padding:18px 20px 22px;overflow:auto;font-size:13px;line-height:1.7"><code class="language-php">class RevenuePagelet extends Pagelet
+<pre><code class="language-php">class RevenuePagelet extends Pagelet
 {
     protected mixed $fallback = 'Revenue is not available right now.';
 
@@ -113,15 +113,15 @@
         </div>
     </section>
 
-    <section id="tutorials" class="page" style="padding-top:32px">
+    <section id="tutorials" class="page page-follow">
         <div class="eyebrow"><span class="label">Tutorials</span></div>
         <h2 class="section-title">Learn it one feature at a time.</h2>
-        <p class="lead" style="margin-top:14px">
+        <p class="lead mt-3.5">
             Every tutorial is a working example with its code, and a panel that shows what the server sent back.
             Page transitions, infinite scroll and uploads are in the demo app below.
         </p>
 
-        <div class="index-grid" style="margin-top:32px">
+        <div class="index-grid mt-8">
             @foreach ([
                 ['Streaming pagelets', '/tutorial/pagelets', 'Parts of a page rendered in parallel and flushed as they are ready, with fallbacks, phases, a refresh and HTML containers.'],
                 ['Lazy pagelets', '/tutorial/lazy-pagelets', 'A pagelet loaded when it scrolls into view, or once the browser is idle.'],
@@ -151,15 +151,15 @@
         </div>
     </section>
 
-    <section id="shop" class="page" style="padding-top:32px">
+    <section id="shop" class="page page-follow">
         <div class="eyebrow"><span class="label">Demo app</span></div>
         <h2 class="section-title">Recipes for a real application.</h2>
-        <p class="lead" style="margin-top:14px">
+        <p class="lead mt-3.5">
             A blog and a shop built the way an application is, with a database, validation, tests and expired sessions.
             Every page is a page transition.
         </p>
 
-        <div class="index-grid" style="margin-top:32px">
+        <div class="index-grid mt-8">
             @foreach ([
                 ['Blog', '/app/posts', 'An infinite feed, comments with validation errors and a confirmation dialog.'],
                 ['Shop and cart', '/app/shop', 'Links that change several parts of the page from one response.'],

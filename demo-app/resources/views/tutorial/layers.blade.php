@@ -49,7 +49,7 @@ CODE
 
 @section('examples')
     <x-example title="A menu from the server" caption="Each button asks the server for a menu, and the menu opens next to the button that sent the request. Click outside of it or press Esc to hide it; pick an item: its request succeeds and the menu hides itself. A hidden menu is destroyed.">
-        <div class="surface row" style="justify-content:center;gap:12px">
+        <div class="surface row row-center">
             <a href="{{ url()->current() }}" ajaxify="{{ route('layers.menu', 'below') }}" rel="async-post" class="btn ghost sm" aria-haspopup="menu">
                 Actions
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg>

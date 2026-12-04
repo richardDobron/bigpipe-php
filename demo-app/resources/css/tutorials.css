@@ -426,3 +426,12 @@ body.theme .field textarea { width: 100%; padding: var(--space-sm) var(--space-s
 .form-state::before { content: ''; width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--green); }
 .form-state[data-state='dirty'] { color: var(--text-amber); }
 .form-state[data-state='dirty']::before { background: var(--amber); box-shadow: 0 0 0 3px color-mix(in oklab, var(--amber) 24%, transparent); }
+
+.page-tight { padding-bottom: var(--space-2xl); }
+.tut-head { display: grid; gap: 48px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: start; }
+.tut-title { font-size: clamp(32px, 4.5vw, 56px); }
+.page-title { font-size: clamp(32px, 4.4vw, 48px); }
+.page.playground { padding-top: 0; }
+.row-center { justify-content: center; gap: var(--space-sm); }
+body.theme .code-window > pre { margin: 0; padding: var(--space-md) 20px var(--space-lg); overflow: auto; font-size: 13px; line-height: 1.7; }
+body.theme .code-window > pre.line-numbers { padding: var(--space-xs) var(--space-lg) var(--space-lg) 3.6em; line-height: 1.6; }

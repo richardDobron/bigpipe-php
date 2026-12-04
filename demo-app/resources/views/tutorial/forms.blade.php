@@ -74,7 +74,7 @@ CODE
                     <input type="email" name="email" id="email" placeholder="ada@example.com" autocomplete="off">
                     <p id="error-email" class="error"></p>
                 </div>
-                <button type="submit" class="btn" style="width:100%;margin-top:16px">Create account</button>
+                <button type="submit" class="btn w-full mt-4">Create account</button>
             </form>
             <p id="form-state" class="form-state" aria-live="polite"></p>
         </div>

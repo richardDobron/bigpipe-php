@@ -132,3 +132,4 @@ body.theme .topbar .menu-panel a.link.active { background: var(--tint-blue); col
 :root.switching-theme *::after { transition: none !important; }
 
 @media (max-width: 640px) { .topbar .end a.link[href*='github.com'] { display: none; } }
+.logo-mark { fill: var(--color-accent); }

@@ -5,6 +5,12 @@
 /* Hallmark · answered F7 · the stat, target, widget and docs-pager boxes are one surface recipe on purpose: the tutorial widgets must read as one family of examples */
 /* Hallmark · kept the logo gradient (brand asset in partials/logo.blade.php); every other gradient is gone */
 @import "tailwindcss";
+@import "@fontsource/familjen-grotesk/500.css";
+@import "@fontsource/familjen-grotesk/600.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
 @import "./tokens.css";
 @plugin "@tailwindcss/forms";
 @plugin "@tailwindcss/typography";
